@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyperliquid: журнал сделок с учётом комиссий / fee-aware trade journal</title>
+<meta name="description" content="Вставьте публичный адрес кошелька Hyperliquid и посмотрите PnL до и после комиссий и фандинга. Без ключей, без бэкенда, без трекинга. / Paste a public Hyperliquid address and see PnL before and after fees and funding. No keys, no backend, no tracking.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1720'/%3E%3Cpath d='M5 22l7-8 5 4 10-11' stroke='%2345d4b0' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">HL <span>Fee Journal</span></div>
+  <div class="lang" role="group" aria-label="language">
+    <button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1"></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <form id="f" autocomplete="off">
+      <input id="addr" type="text" inputmode="text" spellcheck="false" placeholder="0x…" aria-label="address">
+      <button id="go" type="submit" data-i18n="go"></button>
+    </form>
+    <p class="safe" data-i18n="safe"></p>
+    <p class="hint"><button id="demo" class="link" type="button" data-i18n="demo"></button></p>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="out" hidden>
+    <div class="toolbar">
+      <div class="range">
+        <label><span data-i18n="from"></span> <input type="date" id="from"></label>
+        <label><span data-i18n="to"></span> <input type="date" id="to"></label>
+        <button class="chip" data-days="7">7d</button><button class="chip" data-days="30">30d</button><button class="chip" data-days="90">90d</button><button class="chip" data-days="0" data-i18n="all"></button>
+      </div>
+      <label class="chk"><input type="checkbox" id="spot"> <span data-i18n="spot"></span></label>
+    </div>
+    <p id="cap" class="note" hidden></p>
+
+    <div class="eq" id="eqn"></div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="panel" id="wins"></div>
+
+    <div class="panel">
+      <h2 data-i18n="chart"></h2>
+      <div id="chart" class="chart"></div>
+      <div class="legend"><span class="l1"></span><span data-i18n="lg_gross"></span> <span class="l2"></span><span data-i18n="lg_net"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2 data-i18n="bycoin"></h2>
+      <div class="tw"><table id="coins"></table></div>
+    </div>
+
+    <div class="actions">
+      <button id="csv" class="sec" data-i18n="csv"></button>
+    </div>
+  </section>
+
+  <section class="panel faq">
+    <h2 data-i18n="how_h"></h2>
+    <ul id="how"></ul>
+  </section>
+
+  <section class="panel support" id="support">
+    <h2 data-i18n="sup_h"></h2>
+    <p data-i18n="sup_p"></p>
+    <div class="addr">
+      <div><b>USDC · Base (EVM)</b><code id="a_evm">0xFb9928f3025883313B2740f0a6b43364E18dFc31</code><button class="sec copy" data-copy="a_evm" data-i18n="copy"></button></div>
+      <div><b>USDC · Solana</b><code id="a_sol">9z4W64kBWcjwyNKuMGrRqrJWNxkiattRbZD8UD3zHyWE</code><button class="sec copy" data-copy="a_sol" data-i18n="copy"></button></div>
+    </div>
+    <p class="note" data-i18n="sup_warn"></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p data-i18n="disc"></p>
+  <p><a href="https://x.com/Quixyleng" rel="noopener noreferrer" target="_blank">@Quixyleng</a> · <a href="https://github.com/Quixyl-eng/hl-journal" rel="noopener noreferrer" target="_blank">GitHub</a> · <span data-i18n="unofficial"></span></p>
+</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
