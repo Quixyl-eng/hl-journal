@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quixyl-eng.github.io/hl-journal/sitemap.xml
